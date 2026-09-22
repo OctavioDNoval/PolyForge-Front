@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* ─── Canvas Layout ─── */
+
+.react-erd__container {
+	width: 100%;
+	height: 100%;
+}
+
+/* ─── Grid pattern (both themes) ─── */
+
+.react-flow {
+	background-size: 22px 22px;
+	background-image: radial-gradient(circle, var(--grid-dot) 1px, transparent 1px);
+	transition: background-color 0.25s;
+}
+
+/* ─── Light theme (default) ─── */
+
+.canvas-light .react-flow {
+	--grid-dot: #d4d4d8;
+	background-color: #ffffff;
+}
+
+/* ─── Dark theme ─── */
+
+.canvas-dark .react-flow {
+	--grid-dot: #1e293b;
+	background-color: #0f172a;
+}
+
+.canvas-dark .react-erd__container .react-flow__node {
+	background-color: #1e293b;
+}
+
+.canvas-dark {
+	--react-erd__primary-color: 226, 232, 240;
+	--react-erd__secondary-color: 71, 85, 105;
+}
+
+.canvas-dark .react-erd__container .title,
+.canvas-dark .react-erd__container li {
+	color: rgb(var(--react-erd__primary-color));
+	border-color: rgba(var(--react-erd__primary-color), 0.15);
+}
+
+.canvas-dark .react-erd__container .title {
+	background-color: rgba(255, 255, 255, 0.08);
+}
+
+.canvas-dark .react-erd__container li .column-type {
+	color: rgba(var(--react-erd__primary-color), 0.55);
+}
+
+.canvas-dark .react-erd__container .react-flow__handle::after {
+	background-color: transparent;
+}
+
+.canvas-dark .react-erd__container .react-flow__handle:hover::after {
+	background-color: rgba(255, 255, 255, 0.12);
+}
